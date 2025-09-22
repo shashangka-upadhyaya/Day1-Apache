@@ -1,0 +1,26 @@
+name: CI Test Apache
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Start Apache
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apache2
+          sudo systemctl start apache2
+          sudo systemctl status apache2
+
+      - name: Test Apache response
+        run: |
+          curl -I http://localhost | grep "200 OK"
