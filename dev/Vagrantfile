@@ -1,0 +1,11 @@
+# Vagrantfile for Dev Environment
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/focal64"
+  config.vm.hostname = "devops-day1"
+  config.vm.network "forwarded_port", guest: 80, host: 8080
+  config.vm.provision "shell", inline: <<-SHELL
+    apt-get update -y
+    apt-get install -y apache2
+    echo "Hello from DEV Apache" > /var/www/html/index.html
+  SHELL
+end
